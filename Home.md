@@ -1,1 +1,1 @@
-Welcome to the designPatterns wiki!
+Welcome to the designPatterns wiki! 2
