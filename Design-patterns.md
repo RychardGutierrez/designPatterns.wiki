@@ -89,6 +89,10 @@ public class ThreadSafeSingleton {
 ```
 The overhead for the synchronized method is high, and reduces the performance of the whole operation.
 
+
+***
+
+
 ### Type 2 Structural the decorator design pattern
 I'm gonna give you a small scenario to give a better context as to why and where you should use the decorator pattern.
 Say you own a coffe shop, and like any newbie, you start out with just two types of plain coffee, the house blend and dark roast. In your billing system, there was one class for the different coffee blends, which inherts the beverage abstract class. People actually start to come by and have your winderfull coffee. Then there are the coffee newb that, god forbid, want sugar or milk. Such a travesty for coffee.
@@ -124,7 +128,8 @@ Take 4 coffee blends and 10 add-ons. If we stuck to the generation of subclasses
 We subtract 1 from the 10, as you cannot combine one add-on with another of the same type, sugar with sugar sounds stupid. And that’s for just one coffee blend. Multiply that 81 by 4 and you get a whopping 324 different subclasses! Talk about all that coding…
 
 Decorator design pattern class diagram
-But with the decorator pattern it will require only 16 classes in this scenario. Wanna bet?
+But with the decorator pattern, it will require only 16 classes in this scenario. Wanna bet?
+
 ![image](https://github.com/RychardGutierrez/designPatterns/assets/59939891/9f54932d-8baf-45c7-9337-4a26b310a9df)
 
 
@@ -227,3 +232,90 @@ public class CoffeeShop {
 ```
 
 It works! We were able to add more than one add-on to a coffee blend and successfully update its final cost and description, without the need to make infinite subclasses for each add-on combination for all coffee blends.
+
+***
+
+### Type 3: Behavioral - The command design pattern
+
+A behavioral design pattern focuses on how class and objects communicate with each other. The main focus of the command pattern is to inculcate a higher degree of loose coupling is to inculcate a higher degree of loose coupling between involved parties.
+
+Coupling is the way that two or more classes that interact with each other, well, interact. The ideal scenario when these classes interact is that they do not depend heavily these classes interact is that they do not depend heavily on each other. That's loose coupling. So a better definition for loose coupling would be, classes that are interconnected making the least use of each other.
+The need for this pattern arose when requests needed to be sent without consciously knowing what you are asking for or who the receiver is.
+In this pattern, the involving class is decoupled from the class that actually performs an action. The involed class only has the callable method execute, which runs the necessary command, when the client requests it.
+Let's take a basic real world example, ordering a meal at a fancy restaurant. As the flow goes, you give your order(command) to the waiter(invoker), who then hands it over to the chef(receiver), so you can get food Might sound simple... but a bit meh to code.
+
+![image](https://github.com/RychardGutierrez/designPatterns/assets/59939891/76a0addb-4fe8-4cff-8756-6f54d036cee5)
+
+The flow of operation on the techinical side is, you make a concrete command, which implements the Command interface, asking the receiver to complete an action, and send the command to the invoker. The invoker is the person that knows when to give this command. The chef is the only one who knows that to do when given the spefici command/order. So, when the execute method of the invoker is run, it, in turn, causes the command objects' execute method to run on the receiver, this completing necessary actions.
+
+What we need to implement is 
+- An interface command
+- A class order that implements Command interface
+- A class waiter(invoker)
+- A class chef(receiver)
+
+```
+public class Chef {
+	public void cookPasta() {
+		System.out.println(“Chef is cooking Chicken Alfredo…”);
+	}
+
+	public void bakeCake() {
+		System.out.println(“Chef is baking Chocolate Fudge Cake…”);
+	}
+}
+
+public interface Command {
+	public abstract void execute();
+}
+
+public class Order implements Command {
+	private Chef chef;
+	private String food;
+
+	public Order(Chef chef, String food) {
+		this.chef = chef;
+		this.food = food;
+	}
+
+	@Override
+	public void execute() {
+		if (this.food.equals(“Pasta”)) {
+			this.chef.cookPasta();
+		} else {
+			this.chef.bakeCake();
+		}
+	}
+}
+
+public class Waiter {
+	private Order order;
+
+	public Waiter(Order ord) {
+		this.order = ord;
+	}
+
+	public void execute() {
+		this.order.execute();
+	}
+}
+
+public class Client {
+	public static void main(String[] args) {
+		Chef chef = new Chef();
+        
+		Order order = new Order(chef, “Pasta”);
+		Waiter waiter = new Waiter(order);
+		waiter.execute();
+
+		order = new Order(chef, “Cake”);
+		waiter = new Waiter(order);
+		waiter.execute();
+	}
+}
+```
+
+### Quick recap
+- What a design pattern really is.
+- The different types of design patterns and why they are different
+- One basic or common design pattern for each type.
