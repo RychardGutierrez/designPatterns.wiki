@@ -66,10 +66,15 @@ Const:
  - Applying the pattern can be overkill if your app only works with simple collections
  - UYsing an iterator may be less efficient than going through elements of some specialized collections directly.
 
+### Observer Pattern (Behavioral)
+The Observer pattern is a design pattern that offers a subscription model in which objects(Known as 'observers') can subscribe to an event (known as a 'subject') and get notified when the event occurs(or when the subject sends a signal). This pattern is the cornerstone of event driven programming.
 
+![image](https://github.com/RychardGutierrez/designPatterns/assets/59939891/ea0cecc0-4984-436e-8fbe-8a3de9ce9e49)
 
-
-
-
+Pros
+- Open/close
+- You can establish relations between objects at runtime
+Cons
+- Subscribes are notified in random order.
 
 
