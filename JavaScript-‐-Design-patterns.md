@@ -78,3 +78,54 @@ Cons
 - Subscribes are notified in random order.
 
 
+### Proxy Pattern (Structural)
+It's a structural design pattern that lets you provide a substitute or placeholder for another object. A proxy controls access to the original object, allowing you to perform something either before or after the request gets through to the original object.
+
+![image](https://github.com/RychardGutierrez/designPatterns/assets/59939891/04807c87-e256-49bb-8520-97fd77c1fff1)
+
+Pros
+
+- You can control the service object without clients knowing about it.
+- You can manage the lifecycle of the service object when clients don't care about it.
+- The proxy works even if the service object isn't ready or is not available.
+- Open/close
+
+Cons
+
+- The code may become more complicated since you need to introduce a lot of new classes.
+- The response from the service might get delayed.
+
+### Mediator (Intermediary, Controller) (Behavioral)
+
+Mediator is a behavioral design pattern that lets you reduce chaotic dependencies between objects. The pattern restricts direct communications between the objects and forces them to collaborate only via a mediator object.
+
+![image](https://github.com/RychardGutierrez/designPatterns/assets/59939891/7e5c3bdc-6b3a-4988-ab66-41673bafd8de)
+
+![image](https://github.com/RychardGutierrez/designPatterns/assets/59939891/8e4147fa-1c98-4e6c-bfd5-83372fcbb91f)
+
+Props
+- Single Responsibility 
+- Open/close
+- You can reduce coupling between various components of a program
+- You can reuse individual components more easily.
+
+Cons
+- Over time a mediator can evolve into a god object
+
+### Visitor (Behavioral)
+Visitor is a behavioral design pattern that lets you separate algorithms from the objects on which they operate.
+
+![image](https://github.com/RychardGutierrez/designPatterns/assets/59939891/7dfaf1f2-c2cf-47e6-a0ab-b20dd9f598fc)
+
+![image](https://github.com/RychardGutierrez/designPatterns/assets/59939891/81d0e7d4-8a1e-4a46-8f60-ffd507381e68)
+
+Pros
+
+- Open/Close
+- Single Responsibility
+- A visitor object can accumulate some useful information while working with various objects. This might be handy when you want to traverse some complex object structure, such as an object tree, and apply the visitor to each object of this structure.
+
+Cons
+- You need to update all visitors each time a class gets added to or removed from the element hierarchy
+- Visitors might lack the necessary access to the private fields and methods of the elements that they're supposed to work with.
+
