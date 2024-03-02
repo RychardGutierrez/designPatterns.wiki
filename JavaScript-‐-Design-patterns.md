@@ -129,3 +129,9 @@ Cons
 - You need to update all visitors each time a class gets added to or removed from the element hierarchy
 - Visitors might lack the necessary access to the private fields and methods of the elements that they're supposed to work with.
 
+### Retry Pattern
+
+The retry design pattern enables an app to handle temporary failures when it tries to connect to a service or network resource. It does this be repeatedly a failed operation. By retrying failed connections/requests, we can improve the overall stability of our app.
+
+![image](https://github.com/RychardGutierrez/designPatterns/assets/59939891/4dd2ea5d-a789-4f70-ae32-5cf7942285d6)
+
